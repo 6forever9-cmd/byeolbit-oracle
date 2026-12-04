@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별빛연구소 — 밤의 점사 · 타로 · 2027 사주 · 궁합</title>
+<meta name="description" content="촛불 하나, 별 하나. 세 장의 타로와 2027 정미년 사주, 두 사람의 궁합을 밤의 점사로 읽어 드립니다. 입력한 생년월일은 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#0a0614">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="별빛연구소">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="별빛연구소">
+<meta property="og:title" content="별빛연구소 — 밤의 점사">
+<meta property="og:description" content="네가 여기까지 눌러 들어온 데엔 다 이유가 있어. 요즘 밤마다 머릿속을 맴도는 그 생각, 나한테만 말해봐.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  /* 앱 자체 오류 기록용 — 화면에는 아무것도 보내지 않는다 */
+  window.__errs = [];
+  window.addEventListener('error', function (e) {
+    window.__errs.push(String((e && e.message) || 'error') + ' @' + String((e && e.filename) || ''));
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    window.__errs.push('rejection: ' + String((e && e.reason) || ''));
+  });
+</script>
+</head>
+<body>
+
+<div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="candle-glow" aria-hidden="true"></div>
+
+<!-- ══════════════ 문 (인트로) ══════════════ -->
+<section class="intro" id="intro" aria-labelledby="introTitle">
+  <div class="intro-inner">
+    <p class="intro-kicker">별빛연구소 · 밤의 점사</p>
+    <h1 class="intro-title" id="introTitle">촛불은 아직<br><em>꺼지지 않았다</em></h1>
+    <div class="intro-story" id="introStory">
+      <p class="intro-line" data-line="1">네가 여기까지 눌러 들어온 데엔 다 이유가 있어.</p>
+      <p class="intro-line" data-line="2">요즘 밤마다 머릿속을 맴돌던 그 생각, 나한테만 말해봐.</p>
+      <p class="intro-line" data-line="3">말 안 해도 알아. 사람은 원래, 제일 무서운 걸 제일 가벼운 말로 포장하지.</p>
+      <p class="intro-line" data-line="4">여긴 네 얘길 저장하지 않아. 촛불 밑에서 듣고, 촛불 밑에서 잊는다.</p>
+    </div>
+    <button class="btn-primary" id="enterBtn" type="button">문을 열겠다</button>
+    <p class="intro-note">생년월일·이름은 이 폰 밖으로 나가지 않습니다 · 오락 목적의 점사</p>
+  </div>
+  <div class="intro-wax" aria-hidden="true"></div>
+</section>
+
+<!-- ══════════════ 앱 ══════════════ -->
+<div class="app" id="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div>
+        <p class="brand-name">별빛연구소</p>
+        <p class="brand-sub">밤의 점사 · 2027 정미년</p>
+      </div>
+    </div>
+    <button class="topbar-ledger" id="aboutBtn" type="button" aria-label="이 점사에 대하여">?</button>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- ───────── 탭 1 · 타로 ───────── -->
+    <section class="tab" id="tab-tarot" aria-labelledby="tabTarotLabel">
+      <p class="whisper" id="tarotWhisper">고민을 먼저 골라라. 카드는 그다음에 뽑는다.</p>
+      <h2 class="tab-title" id="tabTarotLabel">세 장의 카드,<br><em>네가 뒤집을 때까지</em></h2>
+      <p class="tab-lead">첫 장은 지금 네가 딛고 선 자리, 둘째는 네가 모른 척하는 것, 셋째는 이 밤이 끝나면 할 일이다.</p>
+
+      <div class="chips" id="tarotCats" role="tablist" aria-label="고민 분야"></div>
+
+      <div class="deck" id="tarotDeck" aria-label="타로 카드 세 장"></div>
+      <p class="deck-hint" id="tarotHint">카드를 한 장씩 눌러라. 손이 먼저 가는 카드가 있다.</p>
+
+      <div class="reading" id="tarotReading" hidden>
+        <div class="reading-head">
+          <p class="reading-eyebrow">읽었다</p>
+          <h3 class="reading-title" id="tarotReadingTitle">세 장이 말하는 것</h3>
+          <p class="reading-sum" id="tarotSummary"></p>
+        </div>
+        <div class="reading-cards" id="tarotCardsReading"></div>
+        <div class="locked-slot" id="tarotLocked"></div>
+        <button class="btn-ghost" id="tarotSave" type="button">결과 이미지 저장</button>
+      </div>
+    </section>
+
+    <!-- ───────── 탭 2 · 2027 사주 ───────── -->
+    <section class="tab" id="tab-saju" aria-labelledby="tabSajuLabel" hidden>
+      <p class="whisper">태어난 시간까지 알아야 정확하다. 모르면 모른다고 해라. 그 자리도 읽는다.</p>
+      <h2 class="tab-title" id="tabSajuLabel">2027 정미년,<br><em>네 사주에 남은 것</em></h2>
+      <p class="tab-lead">정(丁)화가 미(未)토를 굽는 해다. 마른 흙은 단단해지거나, 금이 간 채 부서진다. 어느 쪽인지는 네 사주가 안다.</p>
+
+      <form class="panel" id="sajuForm" novalidate>
+        <div class="field">
+          <span class="field-label">달력</span>
+          <div class="seg" id="sajuCalendar" role="group" aria-label="달력 종류">
+            <button type="button" class="seg-btn is-on" data-cal="solar">양력</button>
+            <button type="button" class="seg-btn" data-cal="lunar">음력</button>
+          </div>
+        </div>
+
+        <div class="field" id="sajuLeapWrap" hidden>
+          <label class="check"><input type="checkbox" id="sajuLeap"> 윤달입니다</label>
+        </div>
+
+        <div class="field">
+          <span class="field-label">태어난 날</span>
+          <div class="row-3">
+            <label class="sr-only" for="sajuYear">태어난 해</label>
+            <select id="sajuYear" required></select>
+            <label class="sr-only" for="sajuMonth">태어난 달</label>
+            <select id="sajuMonth" required></select>
+            <label class="sr-only" for="sajuDay">태어난 날</label>
+            <select id="sajuDay" required></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="sajuTime">태어난 시</label>
+          <select id="sajuTime"></select>
+          <p class="field-note">정확한 시각을 모르면 ‘모름’을 골라라. 네 사주에서 시주 한 기둥이 비는 것뿐, 나머지는 그대로 읽힌다.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label">성별</span>
+          <div class="seg" id="sajuGender" role="group" aria-label="성별">
+            <button type="button" class="seg-btn is-on" data-gender="male">남</button>
+            <button type="button" class="seg-btn" data-gender="female">여</button>
+          </div>
+        </div>
+
+        <p class="form-error" id="sajuError" role="alert" hidden></p>
+        <button class="btn-primary" id="sajuSubmit" type="submit">사주를 펼쳐라</button>
+      </form>
+
+      <div class="result" id="sajuResult" hidden>
+        <div class="result-head">
+          <p class="reading-eyebrow">사주팔자</p>
+          <h3 class="result-name" id="sajuResultName"></h3>
+          <p class="result-meta" id="sajuResultMeta"></p>
+        </div>
+
+        <div class="pillars" id="sajuPillars"></div>
+
+        <div class="panel">
+          <h4 class="panel-title">오행의 비율</h4>
+          <div class="bars" id="elementChart"></div>
+          <p class="panel-note" id="elementNote"></p>
+        </div>
+
+        <div class="panel daymaster" id="dayMasterBox"></div>
+
+        <div class="panel" id="voidBox"></div>
+
+        <div class="panel y2027" id="saju2027"></div>
+
+        <div class="panel">
+          <h4 class="panel-title">2027년, 미리 흘린 것</h4>
+          <div class="months" id="sajuMonths"></div>
+          <p class="panel-note">한 해 열두 달의 문은 리포트에서 연다. 여기서는 네 사주가 가장 크게 흔들리는 달 하나만 흘린다.</p>
+        </div>
+
+        <div class="locked-slot" id="sajuLocked"></div>
+        <button class="btn-ghost" id="sajuSave" type="button">결과 이미지 저장</button>
+      </div>
+    </section>
+
+    <!-- ───────── 탭 3 · 궁합 ───────── -->
+    <section class="tab" id="tab-gunghap" aria-labelledby="tabGunghapLabel" hidden>
+      <p class="whisper">궁합은 잘 맞는지 보는 게 아니다. 누가 더 애쓰고 있는지 보는 거다.</p>
+      <h2 class="tab-title" id="tabGunghapLabel">두 사람의 결,<br><em>어디서 어긋나는가</em></h2>
+      <p class="tab-lead">끌림과 궁합은 다르다. 두 사람의 사주를 나란히 놓고, 어느 쪽이 먼저 지치는지 읽는다.</p>
+
+      <form class="panel" id="ghForm" novalidate>
+        <div class="person">
+          <p class="person-label">첫 번째 사람</p>
+          <input class="text-input" id="ghAName" type="text" maxlength="8" placeholder="부르는 이름 (없으면 비워도 된다)" autocomplete="off">
+          <div class="row-4">
+            <select id="ghACal" aria-label="첫 번째 사람 달력"><option value="solar">양력</option><option value="lunar">음력</option></select>
+            <select id="ghAY" aria-label="첫 번째 사람 해"></select>
+            <select id="ghAM" aria-label="첫 번째 사람 달"></select>
+            <select id="ghAD" aria-label="첫 번째 사람 날"></select>
+          </div>
+        </div>
+
+        <div class="person">
+          <p class="person-label">두 번째 사람</p>
+          <input class="text-input" id="ghBName" type="text" maxlength="8" placeholder="부르는 이름 (없으면 비워도 된다)" autocomplete="off">
+          <div class="row-4">
+            <select id="ghBCal" aria-label="두 번째 사람 달력"><option value="solar">양력</option><option value="lunar">음력</option></select>
+            <select id="ghBY" aria-label="두 번째 사람 해"></select>
+            <select id="ghBM" aria-label="두 번째 사람 달"></select>
+            <select id="ghBD" aria-label="두 번째 사람 날"></select>
+          </div>
+        </div>
+
+        <p class="form-error" id="ghError" role="alert" hidden></p>
+        <button class="btn-primary" id="ghSubmit" type="submit">둘의 결을 맞춰 보겠다</button>
+      </form>
+
+      <div class="result" id="ghResult" hidden>
+        <div class="score-wrap">
+          <div class="gauge" id="ghGauge" role="img" aria-label="궁합 점수">
+            <svg class="gauge-svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="gaugeGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f6e3b6"/>
+                  <stop offset=".55" stop-color="#d9b877"/>
+                  <stop offset="1" stop-color="#b98f47"/>
+                </linearGradient>
+              </defs>
+              <circle class="gauge-track" cx="60" cy="60" r="52"/>
+              <circle class="gauge-arc" id="ghArc" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="gauge-in">
+              <span class="gauge-num" id="ghScore">0</span>
+              <span class="gauge-unit">점</span>
+            </div>
+          </div>
+          <p class="gauge-band" id="ghBand"></p>
+          <p class="gauge-line" id="ghBandLine"></p>
+        </div>
+
+        <div class="panel" id="ghPeople"></div>
+        <div class="panel">
+          <h4 class="panel-title">어디서 맞고, 어디서 어긋나는가</h4>
+          <div class="bars" id="ghBreakdown"></div>
+        </div>
+        <div class="panel advice" id="ghAdvice"></div>
+
+        <div class="locked-slot" id="ghLocked"></div>
+        <button class="btn-ghost" id="ghSave" type="button">결과 이미지 저장</button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" aria-label="점사 종류">
+    <button class="tabbtn is-on" type="button" data-tab="tarot">
+      <span class="tabbtn-ico" aria-hidden="true">🃏</span><span>타로 점사</span>
+    </button>
+    <button class="tabbtn" type="button" data-tab="saju">
+      <span class="tabbtn-ico" aria-hidden="true">🔮</span><span>2027 사주</span>
+    </button>
+    <button class="tabbtn" type="button" data-tab="gunghap">
+      <span class="tabbtn-ico" aria-hidden="true">💞</span><span>2인 궁합</span>
+    </button>
+  </nav>
+</div>
+
+<!-- 이 점사에 대하여 -->
+<div class="sheet" id="aboutSheet" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">이 점사에 대하여</h2>
+    <p>별빛연구소의 무료 점사는 타로 22장과 만세력(입춘·절입 기준)으로 계산합니다. 입력한 생년월일과 이름은 브라우저 안에서만 쓰이고 어디로도 저장·전송되지 않습니다.</p>
+    <p>결과는 오락과 자기 성찰을 위한 것이며, 의료·법률·투자·인간관계의 최종 판단을 대신하지 않습니다. 힘든 일이 있다면 혼자 감당하지 말고 곁의 사람이나 전문 상담에 기대어 주세요.</p>
+    <p>더 깊은 2027 월별 운세와 대운, 맞춤 조언은 14쪽 리포트로 <a href="https://litt.ly/6park9_" target="_blank" rel="noopener">리틀리</a>에서 받으실 수 있습니다.</p>
+    <button class="btn-ghost" id="aboutClose" type="button">닫기</button>
+  </div>
+</div>
+
+<footer class="foot">
+  <p>별빛연구소 · 밤의 점사</p>
+  <p>무료 맛보기 · 심층 2027 리포트는 <a href="https://litt.ly/6park9_" target="_blank" rel="noopener">리틀리</a>에서</p>
+  <p class="foot-fine">오락 목적 콘텐츠이며 미래를 단정하지 않습니다.</p>
+</footer>
+
+<script src="js/solar-terms-data.js"></script>
+<script src="js/lunar-data.js"></script>
+<script src="js/manseryeok.js"></script>
+<script src="js/tarot-data.js"></script>
+<script src="js/fortune-2027.js"></script>
+<script src="js/share-card.js"></script>
+<script src="js/app.js"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* 오프라인 캐시는 없어도 동작한다 */ });
+    });
+  }
+</script>
+</body>
+</html>

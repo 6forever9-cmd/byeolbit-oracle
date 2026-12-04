@@ -1,0 +1,26 @@
+{
+  "name": "별빛연구소 — 밤의 점사 · 타로 · 2027 사주",
+  "short_name": "별빛연구소",
+  "description": "촛불 하나, 별 하나. 세 장의 타로와 2027 정미년 사주, 두 사람의 궁합을 읽는 밤의 점사.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0a0614",
+  "theme_color": "#0a0614",
+  "categories": ["lifestyle", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "타로 세 장", "url": "./index.html#tarot", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "2027 사주", "url": "./index.html#saju", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "2인 궁합", "url": "./index.html#gunghap", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
